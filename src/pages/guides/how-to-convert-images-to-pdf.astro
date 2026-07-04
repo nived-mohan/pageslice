@@ -1,0 +1,108 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="How to Convert Images (PNG/JPG) to PDF Online & Offline | PageSlice" description="Convert photos and screenshot graphics directly into high-fidelity PDF documents on desktop or mobile with zero data exposure. Learn how.">
+  <main class="spacex-bg min-h-screen text-white relative overflow-hidden flex flex-col font-inter selection:bg-primary selection:text-on-primary">
+    <!-- Top Decorative Line -->
+    <div class="h-1 bg-gradient-to-right from-primary/20 via-primary to-primary/20 w-full"></div>
+
+    <div class="max-w-6xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-1 flex flex-col relative z-10">
+      <Header />
+
+      <!-- Back to Guides link -->
+      <nav class="mb-4">
+        <a href="/guides" class="inline-flex items-center text-xs font-mono text-primary hover:text-primary-active transition-colors">
+          <svg class="h-3 w-3 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          BACK TO GUIDES
+        </a>
+      </nav>
+
+      <!-- Content Section -->
+      <section class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-8 rounded-2xl flex-1 font-mono text-left max-w-none text-mute">
+        <header class="border-b border-neutral-800/50 pb-6 mb-6">
+          <span class="text-[10px] text-primary uppercase tracking-widest font-bold">GUIDE // CONVERSION</span>
+          <h1 class="text-xl font-bold text-primary uppercase mt-2">How to Convert Images to PDF</h1>
+          <p class="text-xs font-inter mt-3 leading-relaxed">
+            A detailed tutorial explaining how to convert PNG, JPG, and JPEG images to high-fidelity PDF documents securely on-device.
+          </p>
+        </header>
+
+        <div class="space-y-6 text-xs font-inter leading-relaxed">
+          <div>
+            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">1. Why Convert Images to PDF?</h2>
+            <p>
+              Images like photos, receipts, identity cards, scanned physical pages, and whiteboard sketches are frequently used in daily communications. However, sharing loose JPG or PNG files makes it difficult to maintain page order, and image scaling can distort layout ratios. Converting images to PDF solves these layout issues by enclosing the images inside a standardized, cross-platform page container.
+            </p>
+            <p class="mt-2">
+              PageSlice offers an easy, secure way to compile your files. It features a complete client-side <strong class="font-semibold text-white">photo to pdf converter</strong> that processes your images entirely inside browser memory, protecting your privacy.
+            </p>
+          </div>
+
+          <div>
+            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">2. How to Convert Images to PDF Step-by-Step</h2>
+            <p>
+              To convert your photos into a single PDF document:
+            </p>
+            <ol class="list-decimal pl-5 mt-2 space-y-2">
+              <li>
+                <strong class="font-semibold text-white">Import Your Photos:</strong> Drag and drop your image files (JPG, JPEG, or PNG) onto the home dropzone or click "Browse Files" to choose them from your device. You can import multiple images simultaneously.
+              </li>
+              <li>
+                <strong class="font-semibold text-white">Arrange Image Pages:</strong> PageSlice displays each image as a card in your workspace grid. Drag the cards to organize the order of your pages. This determines the exact page sequence in the output PDF.
+              </li>
+              <li>
+                <strong class="font-semibold text-white">Select Active Images:</strong> Check the boxes on the images you want to compile. Unchecked images are omitted from the export, letting you prune unwanted files easily.
+              </li>
+              <li>
+                <strong class="font-semibold text-white">Export to PDF:</strong> Click the "Extract Selected Pages" button. PageSlice will compile the image buffers into a PDF catalog and trigger an automatic download.
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">3. Image Conversion on Mobile Devices (iPhone & Android)</h2>
+            <p>
+              Converting photos on-the-go is straightforward. Open PageSlice in your mobile browser (such as Safari on iOS or Chrome on Android) and follow these simple steps:
+            </p>
+            <ul class="list-disc pl-5 mt-2 space-y-2">
+              <li><strong class="font-semibold text-white">Tap Browse Files:</strong> Select photos directly from your Photo Library, Files app, or snap a new photo using your device's camera.</li>
+              <li><strong class="font-semibold text-white">Reorder with Touch:</strong> Tap and drag thumbnails to rearrange the page sequence on your mobile screen.</li>
+              <li><strong class="font-semibold text-white">Download PDF:</strong> Tap the compilation button to save the new PDF file directly to your mobile device's local folder.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">4. Under the Hood: On-Device Canvas Compression</h2>
+            <p>
+              When you load an image file into PageSlice, the browser reads the file as an HTML5 File Object and loads it into an image buffer. The application renders the image onto a virtual canvas element to determine its dimensions. Next, PageSlice utilizes the <code class="bg-neutral-900 px-1 py-0.5 rounded text-primary">pdf-lib</code> image embedding functions to translate raw PNG or JPEG buffers into PDF image elements. It scales them to standard page boundaries and compiles them. This local execution keeps your private photos entirely secure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+
+    <!-- Dotted SpaceX matrix overlay -->
+    <div class="absolute inset-0 spacex-grid opacity-10 pointer-events-none"></div>
+    <!-- Radial dark mask -->
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#121310_100%)] pointer-events-none"></div>
+  </main>
+</Layout>
+
+<style>
+  .spacex-bg {
+    background-color: #121310;
+  }
+  .spacex-grid {
+    background-size: 32px 32px;
+    background-image: 
+      linear-gradient(to right, rgba(159, 232, 112, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(159, 232, 112, 0.03) 1px, transparent 1px);
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
 	title?: string;
@@ -63,14 +64,42 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://pageslice.online').toS
 		<!-- JSZip library for client-side docx/pptx extraction -->
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" is:inline></script>
 
-		<!-- Google tag (gtag.js) -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH76STZGMM" is:inline></script>
+		<!-- Google Consent Mode v2: Default to denied -->
 		<script is:inline>
 			window.dataLayer = window.dataLayer || [];
 			function gtag(){dataLayer.push(arguments);}
-			gtag('js', new Date());
 
-			gtag('config', 'G-DH76STZGMM');
+			// Default consent to denied (necessary for GDPR)
+			gtag('consent', 'default', {
+				'ad_storage': 'denied',
+				'ad_user_data': 'denied',
+				'ad_personalization': 'denied',
+				'analytics_storage': 'denied',
+				'functionality_storage': 'granted',
+				'security_storage': 'granted',
+				'wait_for_update': 500
+			});
+
+			// Expose consent update function for CookieConsent component
+			window.gtag_consent = function(state) {
+				if (state === 'grant') {
+					gtag('consent', 'update', {
+						'ad_storage': 'granted',
+						'ad_user_data': 'granted',
+						'ad_personalization': 'granted',
+						'analytics_storage': 'granted'
+					});
+				}
+			};
+		</script>
+
+		<!-- Google tag (gtag.js) - loads after consent default is set -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH76STZGMM" is:inline></script>
+		<script is:inline>
+			gtag('js', new Date());
+			gtag('config', 'G-DH76STZGMM', {
+				'allow_ad_personalization_signals': false
+			});
 		</script>
 
 		<!-- Google AdSense -->
@@ -81,6 +110,8 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://pageslice.online').toS
 	</head>
 	<body class="bg-canvas-soft text-ink min-h-screen selection:bg-primary selection:text-on-primary">
 		<slot />
+
+		<CookieConsent />
 
 		<!-- SpaceX Telemetry Anomaly Panel -->
 		<div id="debug-telemetry-tray" class="hidden fixed bottom-4 right-4 z-[999999] border border-red-500/30 bg-neutral-950/95 backdrop-blur-lg rounded-xl shadow-2xl p-4 w-80 font-mono text-[9px] text-red-400 flex flex-col gap-2">
