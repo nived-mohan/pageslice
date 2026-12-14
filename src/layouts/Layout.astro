@@ -1,17 +1,18 @@
 ---
 import '../styles/global.css';
-import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
 	title?: string;
 	description?: string;
 	robots?: string;
+	workspace?: boolean;
 }
 
 const { 
 	title = "PageSlice - Free PDF Extractor Online & PDF Page Remover",
 	description = "Extract, delete, organize, and merge pages from PDF, DOCX, PPTX, and image files 100% locally in your browser. The best free PDF extractor tool.",
-	robots = "index, follow"
+	robots = "index, follow",
+	workspace = false
 } = Astro.props;
 
 const ogImageUrl = new URL('/og-image.png', 'https://pageslice.online').toString();
@@ -22,7 +23,7 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://pageslice.online').toS
 <html lang="en" class="dark">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
@@ -58,107 +59,18 @@ const canonicalUrl = new URL(Astro.url.pathname, 'https://pageslice.online').toS
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@800;900&display=swap" rel="stylesheet" />
 		
-		<!-- PDF.js client-side rendering library -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" is:inline></script>
-
-		<!-- JSZip library for client-side docx/pptx extraction -->
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" is:inline></script>
-
-		<!-- Google Consent Mode v2: Default to denied -->
-		<script is:inline>
-			window.dataLayer = window.dataLayer || [];
-			function gtag(){dataLayer.push(arguments);}
-
-			// Default consent to denied (necessary for GDPR)
-			gtag('consent', 'default', {
-				'ad_storage': 'denied',
-				'ad_user_data': 'denied',
-				'ad_personalization': 'denied',
-				'analytics_storage': 'denied',
-				'functionality_storage': 'granted',
-				'security_storage': 'granted',
-				'wait_for_update': 500
-			});
-
-			// Expose consent update function for CookieConsent component
-			window.gtag_consent = function(state) {
-				if (state === 'grant') {
-					gtag('consent', 'update', {
-						'ad_storage': 'granted',
-						'ad_user_data': 'granted',
-						'ad_personalization': 'granted',
-						'analytics_storage': 'granted'
-					});
-				}
-			};
-		</script>
-
-		<!-- Google tag (gtag.js) - loads after consent default is set -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=G-DH76STZGMM" is:inline></script>
-		<script is:inline>
-			gtag('js', new Date());
-			gtag('config', 'G-DH76STZGMM', {
-				'allow_ad_personalization_signals': false
-			});
-		</script>
-
-		<!-- Google AdSense -->
-		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4007831970423078"
-			crossorigin="anonymous" is:inline></script>
+		{workspace && <>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" is:inline></script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" is:inline></script>
+		</>}
+		<!-- Ownership verification only; no ad-serving script in the review build. -->
+		{robots !== 'noindex, nofollow' && <meta name="google-adsense-account" content="ca-pub-4007831970423078" />}
 
 		<title>{title}</title>
 	</head>
 	<body class="bg-canvas-soft text-ink min-h-screen selection:bg-primary selection:text-on-primary">
 		<slot />
 
-		<CookieConsent />
-
-		<!-- SpaceX Telemetry Anomaly Panel -->
-		<div id="debug-telemetry-tray" class="hidden fixed bottom-4 right-4 z-[999999] border border-red-500/30 bg-neutral-950/95 backdrop-blur-lg rounded-xl shadow-2xl p-4 w-80 font-mono text-[9px] text-red-400 flex flex-col gap-2">
-			<div class="flex justify-between items-center border-b border-red-500/20 pb-2">
-				<span class="font-bold uppercase tracking-widest text-[10px] text-red-500 flex items-center gap-1.5 animate-pulse">
-					<span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
-					SYSTEM ANOMALY DETECTED
-				</span>
-				<button onclick="document.getElementById('debug-telemetry-tray').classList.add('hidden')" class="text-neutral-500 hover:text-white transition-colors cursor-pointer">CLOSE</button>
-			</div>
-			<div id="debug-telemetry-logs" class="max-h-36 overflow-y-auto space-y-2 select-text"></div>
-		</div>
-
-		<script is:inline>
-			(function() {
-				window.addEventListener('DOMContentLoaded', () => {
-					const tray = document.getElementById('debug-telemetry-tray');
-					const logs = document.getElementById('debug-telemetry-logs');
-					
-					function reportAnomaly(msg, type = 'error') {
-						if (!tray || !logs) return;
-						tray.classList.remove('hidden');
-						
-						const logEl = document.createElement('div');
-						logEl.className = 'border-b border-neutral-900 pb-1 last:border-b-0 break-words';
-						logEl.innerHTML = `<span class="text-red-500 font-bold">[${type.toUpperCase()}]</span> ${msg}`;
-						logs.appendChild(logEl);
-						logs.scrollTop = logs.scrollHeight;
-					}
-					
-					window.addEventListener('error', function(e) {
-						reportAnomaly(e.message + ' (' + (e.filename ? e.filename.split('/').pop() : 'inline') + ':' + e.lineno + ')');
-					});
-					
-					window.addEventListener('unhandledrejection', function(e) {
-						reportAnomaly('Promise rejection: ' + e.reason);
-					});
-					
-					const origError = console.error;
-					console.error = function(...args) {
-						origError.apply(console, args);
-						const msg = args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ');
-						reportAnomaly(msg);
-					};
-				});
-			})();
-		</script>
 	</body>
 </html>
 

@@ -1,108 +1,15 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import Guide from '../../layouts/Guide.astro';
 ---
 
-<Layout title="How to Convert Word DOCX to PDF without Server Uploads | PageSlice" description="Discover how client-side JSZip and local rendering allow safe, on-device conversion of Word documents to standard PDF formats. Learn how.">
-  <main class="spacex-bg min-h-screen text-white relative overflow-hidden flex flex-col font-inter selection:bg-primary selection:text-on-primary">
-    <!-- Top Decorative Line -->
-    <div class="h-1 bg-gradient-to-right from-primary/20 via-primary to-primary/20 w-full"></div>
-
-    <div class="max-w-6xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-1 flex flex-col relative z-10">
-      <Header />
-
-      <!-- Back to Guides link -->
-      <nav class="mb-4">
-        <a href="/guides" class="inline-flex items-center text-xs font-mono text-primary hover:text-primary-active transition-colors">
-          <svg class="h-3 w-3 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          BACK TO GUIDES
-        </a>
-      </nav>
-
-      <!-- Content Section -->
-      <section class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-8 rounded-2xl flex-1 font-mono text-left max-w-none text-mute">
-        <header class="border-b border-neutral-800/50 pb-6 mb-6">
-          <span class="text-[10px] text-primary uppercase tracking-widest font-bold">GUIDE // DOCUMENTS</span>
-          <h1 class="text-xl font-bold text-primary uppercase mt-2">How to Convert Word DOCX to PDF Locally</h1>
-          <p class="text-xs font-inter mt-3 leading-relaxed">
-            Learn the benefits of client-side Office document parsing and how PageSlice handles local DOCX files without third-party server uploads.
-          </p>
-        </header>
-
-        <div class="space-y-6 text-xs font-inter leading-relaxed">
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">1. The Word to PDF Privacy Challenge</h2>
-            <p>
-              Microsoft Word (.docx) is one of the most widely used document formats globally. Yet, when it comes to formal submissions, contracts, or distribution, converting Word files to PDF is necessary to prevent formatting shifts across different machines. Most online converters process files on-cloud. If your Word document contains proprietary research, personal addresses, medical information, or legal agreements, uploading it exposes your sensitive data.
-            </p>
-            <p class="mt-2">
-              PageSlice solves this issue by offering a local, on-device conversion alternative, ensuring your documents are never exposed to server vulnerabilities.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">2. How to Convert Word documents to PDF on PageSlice</h2>
-            <p>
-              Converting Word files locally is simple:
-            </p>
-            <ol class="list-decimal pl-5 mt-2 space-y-2">
-              <li>
-                <strong class="font-semibold text-white">Select Your Word File:</strong> Drag and drop your .docx document directly into the home dropzone or click "Browse Files".
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Local Parsing:</strong> PageSlice detects the Word file structure and uses browser-based libraries to parse the text paragraphs and tables locally.
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Organize and Compile:</strong> Once parsed, the pages are loaded onto your workspace dashboard as thumbnails. You can rearrange them, select specific sheets, or even merge them with other documents (such as PDFs or slides).
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Download PDF:</strong> Click "Extract Selected Pages" to compile the active panels into a standardized PDF and download the file.
-              </li>
-            </ol>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">3. Under the Hood: JSZip & Client-Side XML Extraction</h2>
-            <p>
-              Modern Word documents are actually compressed folders containing a structure of XML files. When you drop a `.docx` file into PageSlice, the browser reads it as an array buffer. The application then uses <code class="bg-neutral-900 px-1 py-0.5 rounded text-primary">jszip</code> to unzip the file structure on the fly. It reads the <code class="bg-neutral-900 px-1 py-0.5 rounded text-primary">word/document.xml</code> file, extracts paragraphs, headers, list structures, and layouts, and compiles them into canvas frames. Finally, these canvas frames are embedded directly into a new PDF using <code class="bg-neutral-900 px-1 py-0.5 rounded text-primary">pdf-lib</code>—all inside your browser tab memory.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">4. Benefits of On-Device Word Conversion</h2>
-            <p>
-              Choosing local conversion has several advantages over cloud services:
-            </p>
-            <ul class="list-disc pl-5 mt-2 space-y-2">
-              <li><strong class="font-semibold text-white">Data Confidentiality:</strong> Your intellectual property, personal, or corporate information remains entirely secure inside your browser sandbox.</li>
-              <li><strong class="font-semibold text-white">Zero Latency:</strong> No upload or download queues. The processing speed is limited only by your device's CPU.</li>
-              <li><strong class="font-semibold text-white">Offline Functionality:</strong> Once the PageSlice website is loaded in your browser, you can convert Word files without an active internet connection.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-
-    <!-- Dotted SpaceX matrix overlay -->
-    <div class="absolute inset-0 spacex-grid opacity-10 pointer-events-none"></div>
-    <!-- Radial dark mask -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#121310_100%)] pointer-events-none"></div>
-  </main>
-</Layout>
-
-<style>
-  .spacex-bg {
-    background-color: #121310;
-  }
-  .spacex-grid {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(159, 232, 112, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(159, 232, 112, 0.03) 1px, transparent 1px);
-  }
-</style>
+<Guide title="Make a plain-text PDF from Word or PowerPoint" description="Use PageSlice for a text-only copy. Use the authoring app’s PDF export when the original layout matters.">
+  <h2>Decide whether a plain copy is enough</h2>
+  <p>A plain copy can work for meeting notes, a draft outline, or simple slide text you want to attach to another PDF. It is not a substitute for Word or PowerPoint export: layout, pictures, fonts, charts, speaker notes and complex scripts may not be preserved. Slide text can also be clipped by the simplified output layout.</p>
+  <h2>Import and inspect</h2>
+  <ol>
+    <li>Save the source as <code>.docx</code> or <code>.pptx</code>. Older <code>.doc</code> and <code>.ppt</code> files are not supported.</li>
+    <li>Choose the file in PageSlice and inspect the generated pages. Compare a heading, a line near the end, and any important symbols with your original.</li>
+    <li>Choose the pages you need, then extract. If anything is missing or misplaced, export as PDF from Word or PowerPoint and add that PDF instead.</li>
+  </ol>
+  <p>To combine the result with an existing file, follow the <a href="/guides/how-to-merge-pdf-files/">merge walkthrough</a>.</p>
+</Guide>

@@ -1,112 +1,14 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Guide from '../layouts/Guide.astro';
 ---
-
-<Layout title="Privacy Policy - Local Sandbox Security | PageSlice" description="Read the PageSlice Privacy Policy. We guarantee 100% client-side document processing with zero server uploads. Learn how Google AdSense and Analytics use cookies.">
-  <main class="spacex-bg min-h-screen text-white relative overflow-hidden flex flex-col font-inter selection:bg-primary selection:text-on-primary">
-    <!-- Top Decorative Line -->
-    <div class="h-1 bg-gradient-to-right from-primary/20 via-primary to-primary/20 w-full"></div>
-
-    <div class="max-w-6xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-1 flex flex-col relative z-10">
-      <Header />
-
-      <!-- Content Section -->
-      <section class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-8 rounded-2xl flex-1 font-mono text-left max-w-none text-mute">
-        <header class="border-b border-neutral-800/50 pb-6 mb-6">
-          <span class="text-[10px] text-primary uppercase tracking-widest font-bold">SECURITY CLAUSES</span>
-          <h1 class="text-xl font-bold text-primary uppercase mt-2">Privacy Policy</h1>
-          <p class="text-xs font-inter mt-3 leading-relaxed">
-            Effective Date: July 3, 2026. This policy governs how PageSlice processes user documents, cookies, and local execution telemetry.
-          </p>
-        </header>
-
-        <div class="space-y-6 text-xs font-inter leading-relaxed">
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">1. Zero Upload Guarantee</h2>
-            <p>
-              PageSlice operates on a strict <strong class="font-semibold text-white">local-first</strong> protocol. Your documents (PDF, DOCX, PPTX, and image files) are never uploaded to any remote server or cloud location. All processes (conversion, encryption, compilation, page rearrangement, page splitting, and merging) run completely on your own hardware inside your browser's execution engine.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">2. Browser Sandbox Security</h2>
-            <p>
-              Our application loads libraries (PDF-Lib, JSZip, PDF.js) and executes processing logic entirely within the local sandbox environment. The documents are read as raw local array buffers using Javascript HTML5 File APIs. When the browser tab is closed, the processing buffer is cleared from active device RAM, leaving no digital footprint.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">3. Cookies, Analytics & Advertising</h2>
-            <p>
-              PageSlice uses <strong class="font-semibold text-white">Google Analytics</strong> (tracking ID: G-DH76STZGMM) to collect anonymized, aggregated traffic data such as page views, session duration, and geographic region. This helps us understand how the tool is used and improve the service. Google Analytics sets first-party cookies to distinguish unique users and session activity. No personally identifiable information is collected, and IP addresses are anonymized.
-            </p>
-            <p class="mt-2">
-              We also display advertisements via <strong class="font-semibold text-white">Google AdSense</strong>. AdSense uses cookies and web beacons to serve relevant ads, measure ad performance, and prevent fraud. These cookies enable features such as frequency capping and aggregated ad reporting.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">4. Third-Party Integrations</h2>
-            <p>
-              PageSlice serves dependencies (such as pdf.js and JSZip libraries) using secure global Content Delivery Networks (CDNs) like cdnjs. Our servers only serve the website's static HTML/CSS files; they do not receive, check, or look at your files.
-            </p>
-            <p class="mt-2">
-              Third-party services integrated on this site include:
-            </p>
-            <ul class="list-disc pl-5 mt-2 space-y-1 text-mute">
-              <li><strong class="font-semibold text-white">Google Analytics</strong> — website traffic measurement</li>
-              <li><strong class="font-semibold text-white">Google AdSense</strong> — contextual advertising</li>
-              <li><strong class="font-semibold text-white">Google Fonts</strong> — typography rendering</li>
-              <li><strong class="font-semibold text-white">Cloudflare CDN (cdnjs)</strong> — JavaScript library delivery</li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">5. Google AdSense & Cookie Usage</h2>
-            <p>
-              Google, as a third-party vendor, uses cookies to serve ads on PageSlice. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet.
-            </p>
-            <p class="mt-2">
-              You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">Google Ads Settings</a>. Alternatively, you can opt out of third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-semibold">aboutads.info</a>.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">6. Your Consent</h2>
-            <p>
-              By using PageSlice, you consent to the data practices described in this policy. If you are located in the European Economic Area (EEA) or the United Kingdom, you will be prompted to provide explicit consent via a cookie consent banner before cookies are set. You may withdraw your consent at any time by clearing your browser cookies.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">7. Changes to This Policy</h2>
-            <p>
-              We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date. We encourage you to review this policy periodically.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-
-    <!-- Dotted SpaceX matrix overlay -->
-    <div class="absolute inset-0 spacex-grid opacity-10 pointer-events-none"></div>
-    <!-- Radial dark mask -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#121310_100%)] pointer-events-none"></div>
-  </main>
-</Layout>
-
-<style>
-  .spacex-bg {
-    background-color: #121310;
-  }
-  .spacex-grid {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(159, 232, 112, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(159, 232, 112, 0.03) 1px, transparent 1px);
-  }
-</style>
+<Guide title="Privacy policy" description="What PageSlice processes locally and what your browser may send when it loads this website.">
+  <p>Updated December 14, 2026.</p>
+  <h2>Your documents and downloads</h2>
+  <p>PageSlice reads the PDF, DOCX, PPTX, PNG or JPG files you select in your browser to render and assemble pages. This workflow does not send source documents, page text or exported PDFs to a PageSlice server. The app does not create an account or save a copy of your documents. Downloads remain where your browser saves them. Closing or resetting the workspace does not delete those downloads.</p>
+  <h2>Website and asset requests</h2>
+  <p>The website is hosted by Cloudflare Pages. The browser may also request fonts from Google Fonts and the PDF preview and Office import libraries from Cloudflare’s cdnjs. These providers can receive normal request information such as IP address, browser information and requested URL. These requests are for site assets, not your selected files.</p>
+  <h2>Advertising and analytics</h2>
+  <p>This version does not load Google Analytics or serve AdSense ads. The site includes an AdSense ownership verification tag and an ads.txt record; these do not run an advertising script. If PageSlice starts serving ads or using analytics, this page will explain the providers, storage and consent choices in use at that time.</p>
+  <h2>Contact</h2>
+  <p>Use the <a href="/contact/">contact page</a> if you have a question about this policy. Don’t send a confidential file when reporting an issue; a nonsensitive example is enough.</p>
+</Guide>

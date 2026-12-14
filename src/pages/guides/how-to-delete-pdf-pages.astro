@@ -1,0 +1,15 @@
+---
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide title="Remove unwanted pages from a PDF" description="Keep the pages you want and download a new copy, leaving the source unchanged.">
+  <h2>Example: remove a blank scan and an appendix</h2>
+  <ol>
+    <li>Open a six-page scan in PageSlice. Suppose page 2 is blank and page 6 is an appendix you do not need.</li>
+    <li>Choose <strong>Select All</strong>, then deselect pages 2 and 6. Alternatively, enter <code>1, 3-5</code> to select the four pages to keep.</li>
+    <li>Check the selected count, extract, and open the output. You should see the original pages 1, 3, 4, and 5 in that order.</li>
+  </ol>
+  <h2>Deleting a page is not redacting a document</h2>
+  <p>Use this workflow to omit whole pages only. It does not remove sensitive text from pages you keep, sanitize document properties, or securely erase the source or old copies. Do not use the text editing feature as a redaction tool. If you need redaction, use a tool that removes underlying content and verify the result separately.</p>
+  <p>If page numbers printed in the document differ from the thumbnail order, use the thumbnails to check what is selected before exporting.</p>
+</Guide>

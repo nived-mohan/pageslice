@@ -4,48 +4,12 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const guides = [
-  {
-    title: "How to Extract Pages from a PDF: A Step-by-Step Guide",
-    slug: "how-to-extract-pdf-pages",
-    description: "Learn how to split, organize, and extract specific pages from any PDF document safely on your device without uploading files to remote servers.",
-    readTime: "5 min read",
-    tag: "EXTRACTION"
-  },
-  {
-    title: "How to Merge Multiple PDF Files into One Document",
-    slug: "how-to-merge-pdf-files",
-    description: "Combine multiple PDF documents, images, and office slides into a single organized file locally in your browser memory.",
-    readTime: "6 min read",
-    tag: "MERGING"
-  },
-  {
-    title: "How to Convert Images (PNG/JPG) to PDF Online & Offline",
-    slug: "how-to-convert-images-to-pdf",
-    description: "Convert photos and screenshot graphics directly into high-fidelity PDF documents on desktop or mobile with zero data exposure.",
-    readTime: "4 min read",
-    tag: "CONVERSION"
-  },
-  {
-    title: "How to Convert Word DOCX to PDF without Server Uploads",
-    slug: "how-to-convert-word-to-pdf",
-    description: "Discover how client-side JSZip and local rendering allow safe, on-device conversion of Word documents to standard PDF formats.",
-    readTime: "5 min read",
-    tag: "DOCUMENTS"
-  },
-  {
-    title: "How to Delete Pages from a PDF: Safe & Secure Document Pruning",
-    slug: "how-to-delete-pdf-pages",
-    description: "Need to clean up a PDF by removing empty pages or sensitive sheets? Learn how to delete pages locally and download the pruned output.",
-    readTime: "4 min read",
-    tag: "EDITING"
-  },
-  {
-    title: "Why Client-Side PDF Processing is Better for Privacy",
-    slug: "why-client-side-pdf-processing-is-better",
-    description: "An in-depth look at local-first software architecture, modern browser sandboxing, and why uploading documents to servers is a security risk.",
-    readTime: "7 min read",
-    tag: "SECURITY"
-  }
+  { title: "Extract specific pages from a PDF", slug: "how-to-extract-pdf-pages", description: "Try a four-page sample and verify a two-page export.", tag: "EXTRACT" },
+  { title: "Merge PDFs in a specific order", slug: "how-to-merge-pdf-files", description: "Put the main form and its attachments together without losing track of pages.", tag: "MERGE" },
+  { title: "Turn photos and screenshots into a PDF", slug: "how-to-convert-images-to-pdf", description: "Import PNG or JPG, set the order, and check readability.", tag: "IMAGES" },
+  { title: "Make a plain-text PDF from Word or PowerPoint", slug: "how-to-convert-word-to-pdf", description: "Understand what Office import keeps and when to export from Office instead.", tag: "OFFICE" },
+  { title: "Remove unwanted pages from a PDF", slug: "how-to-delete-pdf-pages", description: "Skip blank scans or appendices without changing the source file.", tag: "REMOVE" },
+  { title: "What stays on your device in PageSlice?", slug: "why-client-side-pdf-processing-is-better", description: "Know the difference between local processing and ordinary website requests.", tag: "PRIVACY" }
 ];
 ---
 
@@ -63,7 +27,7 @@ const guides = [
           <span class="text-[10px] text-primary uppercase tracking-widest font-bold">RESOURCE CORE</span>
           <h1 class="text-xl font-bold text-primary uppercase mt-2">Guides & Tutorials</h1>
           <p class="text-xs text-mute font-inter mt-3 leading-relaxed">
-            Detailed technical workflows, security explanations, and step-by-step guides for processing your documents securely on-device.
+            Practical walkthroughs with examples, what to check before you export, and the limits of each feature.
           </p>
         </header>
 
@@ -74,15 +38,14 @@ const guides = [
               <div>
                 <div class="flex items-center justify-between text-[9px] mb-3">
                   <span class="text-primary font-bold tracking-widest">{guide.tag}</span>
-                  <span class="text-mute">{guide.readTime}</span>
                 </div>
                 <h2 class="text-sm font-bold text-white uppercase tracking-wide leading-snug mb-2 hover:text-primary transition-colors">
-                  <a href={`/guides/${guide.slug}`}>{guide.title}</a>
+                  <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
                 </h2>
                 <p class="text-xs text-mute font-inter leading-relaxed mb-6">{guide.description}</p>
               </div>
-              <a 
-                href={`/guides/${guide.slug}`} 
+              <a
+                href={`/guides/${guide.slug}/`}
                 class="inline-flex items-center justify-between border border-neutral-800 hover:border-primary/50 text-mute hover:text-primary px-4 py-2.5 rounded-xl text-[10px] font-bold uppercase transition-all tracking-wider text-center"
               >
                 READ MANUAL
@@ -111,7 +74,7 @@ const guides = [
   }
   .spacex-grid {
     background-size: 32px 32px;
-    background-image: 
+    background-image:
       linear-gradient(to right, rgba(159, 232, 112, 0.03) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(159, 232, 112, 0.03) 1px, transparent 1px);
   }

@@ -1,53 +1,40 @@
-# PageSlice — Client-Side PDF Extractor, Page Organizer & Document Merger
+# PageSlice
 
-PageSlice is a high-performance, privacy-first online document utility built to split, delete, organize, or merge PDF pages, images, Word DOCX, and PowerPoint presentations 100% locally in your web browser. 
+[PageSlice](https://pageslice.online/) is a browser-based workspace for extracting, reordering, and merging PDF pages without uploading documents. It supports PNG and JPG as pages, and plain-text conversion of DOCX and PPTX. Office import does not preserve original formatting. Password-protected PDFs, OCR, and secure redaction are not supported.
 
-The user interface follows a modern, dark, telemetry-inspired design (inspired by SpaceX cockpit displays), utilizing condensed typography, real-time feedback gauges, and interactive layouts.
+## Run locally
 
----
+Requires Node 22.12 or later.
 
-## 🔒 Privacy-First Architecture
+```sh
+npm ci
+npm run build
+npm run preview
+```
 
-Unlike traditional online converters that upload sensitive documents to remote servers, PageSlice runs completely inside your browser sandbox memory using HTML5 File APIs, WebAssembly, and local buffer manipulation. 
-* **Zero Server Uploads**: Your files never leave your computer.
-* **Ephemeral Memory**: Closing the browser tab immediately clears all document buffers from device RAM.
-* **No Tracking**: Zero cookies, analytics trackers, or user registrations.
+For live editing use `npm run dev`. Static output is written to `dist/` and can be deployed to Cloudflare Pages.
 
----
+## Release checks
 
-## 🚀 Key Features
+- Open each public page from the header or footer, and open all six guide cards. Check that unknown URLs return the custom 404 rather than the homepage.
+- Open the practice PDF, extract range `2-3`, and verify that Notes and Checklist are the only pages in the output, in order. Select all, append another file, and verify output page order and count after moving a thumbnail.
+- Test corrupt and password-protected documents, and confirm a failed append leaves the current workspace intact.
+- Check the sitemap, robots.txt, and ads.txt at their production URLs after deployment.
 
-* **Multi-Format Compilations**: Append and combine PDFs, Word DOCX documents, PowerPoint PPTX presentations, and images (PNG, JPG) simultaneously in a single session.
-* **Drag-and-Drop Arranger**: Visually inspect, drag, and reorder page thumbnails to customize the exact compiled document sequence.
-* **Precision Extraction & Deletion**: Use text commands (e.g. `1, 3, 5-8`) or real-time text-content search filtering to instantly select or exclude pages.
-* **Responsive Control Panel**: Fully responsive layout optimized for desktop, tablet, and mobile Safari/Chrome.
-* **Search Engine Optimized (MPA)**: Multi-page application structure including metadata schemas, JSON-LD FAQ integrations, and complete canonical indexing mappings.
+For a repeatable Chromium smoke test, start the production preview above, then run:
 
----
+```sh
+python -m pip install playwright pymupdf
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
 
-## 🛠️ Built With
+The test generates its own nonsensitive fixtures and checks the downloaded PDF contents, not just the download button. It defaults to `http://127.0.0.1:4321`; set `PAGESLICE_URL` for a different preview.
 
-* [Astro](https://astro.build/) — Modern static site generator.
-* [Tailwind CSS v4](https://tailwindcss.com/) — Next-generation styling engine.
-* [pdf-lib](https://pdf-lib.js.org/) — Client-side PDF modification and page copying.
-* [PDF.js](https://mozilla.github.io/pdf.js/) — High-performance document rendering and preview extraction.
-* [JSZip](https://stuk.github.io/jszip/) — Client-side XML extraction for office formats.
+## AdSense
 
----
+This build keeps the existing publisher’s ownership verification meta tag and ads.txt record, but does not run the AdSense or Google Analytics scripts. The previous locale-based notice was not a certified consent management platform. Before enabling ad serving, configure [AdSense Privacy & messaging or another certified CMP](https://support.google.com/adsense/answer/13554116) where required, update the privacy policy, and exclude error and other non-content screens from ads. A deploy and site review in AdSense are separate from committing the code.
 
-##  Genie Commands
+## Support
 
-All commands are run from the root of the project:
-
-| Command | Action |
-| :--- | :--- |
-| `npm install` | Installs project dependencies |
-| `npm run dev` | Starts local development server |
-| `npm run build` | Builds optimized production assets to `./dist/` |
-| `npm run preview` | Previews the compiled production build locally |
-
----
-
-## 📧 Support & Collaboration
-
-PageSlice is designed and maintained by [Nived Mohan](https://www.linkedin.com/in/nived-mohan-23170432b/). Feel free to collaborate, report issues, or suggest new telemetry systems!
+Maintained by [Nived Mohan](https://www.linkedin.com/in/nived-mohan-23170432b/). Report reproducible issues with a nonsensitive file or the bundled practice example.

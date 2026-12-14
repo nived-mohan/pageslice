@@ -1,0 +1,39 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={`${title} | PageSlice`} description={description}>
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-8">
+    <Header />
+    <article class="guide-copy rounded-2xl border border-neutral-800 bg-canvas/60 p-5 sm:p-9">
+      {Astro.url.pathname.startsWith("/guides/") && <nav aria-label="Guide navigation"><a href="/guides/">All PDF guides</a></nav>}
+      <h1>{title}</h1>
+      <p class="intro">{description}</p>
+      <slot />
+      <p><a href="/#dropzone">Open the PageSlice workspace</a></p>
+    </article>
+    <Footer />
+  </main>
+</Layout>
+
+<style>
+  .guide-copy { line-height: 1.75; }
+  .guide-copy :global(h1) { margin: 1rem 0 .75rem; color: white; font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.15; font-weight: 800; }
+  .guide-copy :global(h2) { margin: 1.7rem 0 .4rem; color: white; font-size: 1.2rem; font-weight: 750; }
+  .guide-copy :global(p), .guide-copy :global(ol), .guide-copy :global(ul) { margin: .75rem 0; max-width: 72ch; }
+  .guide-copy :global(ol), .guide-copy :global(ul) { padding-left: 1.5rem; }
+  .guide-copy :global(ol) { list-style: decimal; }
+  .guide-copy :global(ul) { list-style: disc; }
+  .guide-copy :global(li + li) { margin-top: .35rem; }
+  .guide-copy :global(a) { color: var(--color-primary); text-decoration: underline; text-underline-offset: .18em; }
+  .guide-copy :global(code) { background: #232621; border-radius: .25rem; padding: .12em .3em; color: white; }
+</style>

@@ -1,107 +1,16 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import Guide from '../../layouts/Guide.astro';
 ---
 
-<Layout title="How to Merge Multiple PDF Files into One Document | PageSlice" description="Combine multiple PDF documents, images, and office slides into a single organized file locally in your browser memory. Learn how.">
-  <main class="spacex-bg min-h-screen text-white relative overflow-hidden flex flex-col font-inter selection:bg-primary selection:text-on-primary">
-    <!-- Top Decorative Line -->
-    <div class="h-1 bg-gradient-to-right from-primary/20 via-primary to-primary/20 w-full"></div>
-
-    <div class="max-w-6xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-1 flex flex-col relative z-10">
-      <Header />
-
-      <!-- Back to Guides link -->
-      <nav class="mb-4">
-        <a href="/guides" class="inline-flex items-center text-xs font-mono text-primary hover:text-primary-active transition-colors">
-          <svg class="h-3 w-3 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          BACK TO GUIDES
-        </a>
-      </nav>
-
-      <!-- Content Section -->
-      <section class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-8 rounded-2xl flex-1 font-mono text-left max-w-none text-mute">
-        <header class="border-b border-neutral-800/50 pb-6 mb-6">
-          <span class="text-[10px] text-primary uppercase tracking-widest font-bold">GUIDE // MERGING</span>
-          <h1 class="text-xl font-bold text-primary uppercase mt-2">How to Merge Multiple PDF Files</h1>
-          <p class="text-xs font-inter mt-3 leading-relaxed">
-            Learn the exact process of combining different PDFs, image files, and document formats into a single, cohesive file structure.
-          </p>
-        </header>
-
-        <div class="space-y-6 text-xs font-inter leading-relaxed">
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">1. The Need for Document Merging</h2>
-            <p>
-              Whether you are submitting tax papers, compiling homework sheets, organizing research materials, or preparing business slides, working with separate PDF documents can be incredibly tedious. Document merging combines multiple independent documents into a single, unified file. 
-            </p>
-            <p class="mt-2">
-              Unlike default platform programs that only support stitching files one-after-another, PageSlice gives you page-level precision. This means you can import different documents, select exactly which pages you want to keep, and rearrange their sequence freely before compiling.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">2. How to Merge Files on PageSlice</h2>
-            <p>
-              Stitching your papers together takes only a few quick clicks:
-            </p>
-            <ol class="list-decimal pl-5 mt-2 space-y-2">
-              <li>
-                <strong class="font-semibold text-white">Import Your Initial Files:</strong> Upload the first batch of documents (PDF, DOCX, PPTX, or JPG/PNG images) by dropping them into the home upload zone or clicking "Browse Files".
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Append More Files:</strong> Click the "Add Files" button in the control panel to append more documents. You can load files incrementally at any point. PageSlice handles files dynamically without resetting your active workspace.
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Select and Arrange:</strong> Make sure all pages you want to include are checked. To move a page, drag its card and drop it in the desired position. PageSlice respects your visual order and compiles the file according to this layout.
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Export Merged Output:</strong> Once satisfied with the layout, click "Extract Selected Pages" to download your newly merged PDF document instantly.
-              </li>
-            </ol>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">3. Multi-Format Stitching Capabilities</h2>
-            <p>
-              One of the most powerful features of PageSlice is its ability to combine entirely different file formats:
-            </p>
-            <ul class="list-disc pl-5 mt-2 space-y-2">
-              <li><strong class="font-semibold text-white">PDF + Office Documents:</strong> You can load a PDF report and append a Word document (.docx) or PowerPoint presentation (.pptx) alongside it. PageSlice parses the XML contents locally and translates them to PDF layout pages.</li>
-              <li><strong class="font-semibold text-white">PDF + Images:</strong> Append receipts in PNG or JPEG format directly behind your PDF document. The tool processes these images on-device, compiling them cleanly into uniform PDF sheets.</li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">4. High-Performance Client Compilation</h2>
-            <p>
-              PageSlice executes the entire document stitching process inside your browser sandbox. The application uses the <code class="bg-neutral-900 px-1 py-0.5 rounded text-primary">pdf-lib</code> package to load raw document bytes, read their cross-reference tables, copy selected page directories, and compile a brand-new PDF catalog. This means your files are never transmitted across the network, yielding fast rendering speeds and absolute confidentiality.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-
-    <!-- Dotted SpaceX matrix overlay -->
-    <div class="absolute inset-0 spacex-grid opacity-10 pointer-events-none"></div>
-    <!-- Radial dark mask -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#121310_100%)] pointer-events-none"></div>
-  </main>
-</Layout>
-
-<style>
-  .spacex-bg {
-    background-color: #121310;
-  }
-  .spacex-grid {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(159, 232, 112, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(159, 232, 112, 0.03) 1px, transparent 1px);
-  }
-</style>
+<Guide title="Merge PDFs in a specific order" description="Build one file from several sources and inspect the order before saving.">
+  <h2>Make one submission from a form and its attachments</h2>
+  <ol>
+    <li>Choose the main PDF first, then use <strong>Add Files</strong> to load the supporting PDFs. PNG or JPG receipts can also be appended.</li>
+    <li>Inspect the source filename shown under each thumbnail. Drag pages on desktop, or use the thumbnail’s move controls when they are shown on a smaller screen.</li>
+    <li>Use <strong>Select All</strong> if you want every page. If an attachment includes a duplicate, deselect the duplicate before extracting.</li>
+    <li>Download the result. Confirm the main form is first, compare the total with the selected count, and check the last attachment opens.</li>
+  </ol>
+  <h2>Know what to check</h2>
+  <p>PageSlice organizes pages, not whole-document features. Inspect bookmarks, form fields and attachments in the exported file if they matter. Keep the original signed document: making a new file does not preserve a valid digital signature. The app does not OCR scanned attachments.</p>
+  <p>Try the inverse task in <a href="/guides/how-to-extract-pdf-pages/">the extraction walkthrough</a>, or see <a href="/guides/how-to-convert-images-to-pdf/">how photos become pages</a>.</p>
+</Guide>

@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="Free PDF Extractor Online - Split & Merge PDF Pages | PageSlice" description="Use the best free PDF extractor tool 2026 to split, delete, organize, or merge PDF pages, images, Word DOCX, and PowerPoint presentations 100% locally in your browser.">
+<Layout workspace title="PageSlice | Extract, Reorder & Merge PDF Pages" description="Preview pages, keep only what you need, and merge documents without uploading them. Try the PDF editor with a sample file, or start with your own.">
   <!-- SpaceX-inspired dark container with custom grid backgrounds -->
   <main class="spacex-bg min-h-screen text-white relative overflow-hidden flex flex-col font-inter selection:bg-primary selection:text-on-primary">
     
@@ -33,7 +33,7 @@ import Footer from '../components/Footer.astro';
       <div class="flex-1 flex flex-col justify-center">
 
         <!-- Error Notification Banner -->
-        <div id="error-banner" class="hidden border border-negative/50 bg-negative-bg/40 backdrop-blur-md rounded-2xl p-4 mb-6 flex items-center justify-between gap-4 animate-fade-in text-red-200">
+        <div id="error-banner" role="alert" class="hidden border border-negative/50 bg-negative-bg/40 backdrop-blur-md rounded-2xl p-4 mb-6 flex items-center justify-between gap-4 animate-fade-in text-red-200">
           <div class="flex items-center gap-3">
             <svg class="h-5 w-5 text-negative shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -64,11 +64,9 @@ import Footer from '../components/Footer.astro';
                 </svg>
               </div>
 
-              <h2 class="text-lg font-mono font-bold tracking-widest text-white uppercase mb-2">
-                Drag & Drop Files
-              </h2>
+              <h1 class="text-xl font-bold text-white mb-2">Extract, reorder, and merge PDF pages</h1>
               <p class="body-sm text-mute mb-6">
-                Supports multiple PDF, DOCX, PPTX, and Image (PNG, JPG) files. All files are processed locally.
+                Drop PDFs or PNG/JPG images here, or browse for files. DOCX and PPTX import extracts text, not the original layout. Your files are processed in this browser.
               </p>
 
               <!-- Premium Pill Button (Wise + SpaceX styling) -->
@@ -83,349 +81,31 @@ import Footer from '../components/Footer.astro';
             </div>
           </div>
 
-          <!-- Feature Advantages Grid (Sleek telemetry styling) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8 font-mono text-left">
-            <div class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-5 rounded-2xl flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
-              <div>
-                <span class="text-[10px] text-primary uppercase tracking-widest font-bold">SPEED SPEC</span>
-                <h3 class="text-sm font-bold text-white uppercase mt-2 mb-1">Instant Processing</h3>
-                <p class="text-xs text-mute font-inter leading-relaxed">No upload times. Multiple document compilation is done locally in your browser memory within milliseconds.</p>
-              </div>
-            </div>
-            
-            <div class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-5 rounded-2xl flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
-              <div>
-                <span class="text-[10px] text-primary uppercase tracking-widest font-bold">ACCESS SPEC</span>
-                <h3 class="text-sm font-bold text-white uppercase mt-2 mb-1">Zero Friction</h3>
-                <p class="text-xs text-mute font-inter leading-relaxed">No login, registration, or emails required. Instant utility tools, ready when you are.</p>
-              </div>
-            </div>
-            
-            <div class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-5 rounded-2xl flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
-              <div>
-                <span class="text-[10px] text-primary uppercase tracking-widest font-bold">COST SPEC</span>
-                <h3 class="text-sm font-bold text-white uppercase mt-2 mb-1">100% Free & Private</h3>
-                <p class="text-xs text-mute font-inter leading-relaxed">Zero subscription fees or usage caps. Client-side execution sandboxes files on your device.</p>
-              </div>
-            </div>
-
-            <div class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-5 rounded-2xl flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
-              <div>
-                <span class="text-[10px] text-primary uppercase tracking-widest font-bold">FORMAT SPEC</span>
-                <h3 class="text-sm font-bold text-white uppercase mt-2 mb-1">Multi-Format support</h3>
-                <p class="text-xs text-mute font-inter leading-relaxed">Combine PDFs, Word DOCX documents, PowerPoint PPTX presentations, and images simultaneously in one flow.</p>
-              </div>
-            </div>
-
-            <div class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-5 rounded-2xl flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
-              <div>
-                <span class="text-[10px] text-primary uppercase tracking-widest font-bold">WORKSPACE SPEC</span>
-                <h3 class="text-sm font-bold text-white uppercase mt-2 mb-1">Incremental uploads</h3>
-                <p class="text-xs text-mute font-inter leading-relaxed">Append additional documents or images at any time without losing your current selections or reordered list.</p>
-              </div>
-            </div>
-
-            <div class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-5 rounded-2xl flex flex-col justify-between hover:border-primary/20 transition-all duration-300">
-              <div>
-                <span class="text-[10px] text-primary uppercase tracking-widest font-bold">ORDER SPEC</span>
-                <h3 class="text-sm font-bold text-white uppercase mt-2 mb-1">Drag & Drop Arranger</h3>
-                <p class="text-xs text-mute font-inter leading-relaxed">Reorder any page visually in the grid to customize the output document sequence perfectly before extracting.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- On-Page SEO Information Deck -->
-          <article class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-8 rounded-2xl mt-12 font-mono text-left max-w-none text-mute">
-            <header class="border-b border-neutral-800/50 pb-6 mb-6">
-              <span class="text-[10px] text-primary uppercase tracking-widest font-bold">SYSTEM OVERVIEW</span>
-              <h2 class="text-xl font-bold text-primary uppercase mt-2">PageSlice: The Ultimate Free PDF Extractor, Page Organizer & PDF Merger</h2>
-              <p class="text-xs font-inter mt-3 leading-relaxed">
-                Welcome to PageSlice, the premier, privacy-first <strong class="font-bold">free pdf extractor online</strong> that operates entirely within your browser. If you are looking for the <strong class="font-bold">best free pdf extractor tool 2026</strong> or a secure <strong class="font-bold">pdf page remover</strong> that runs 100% locally on your computer or mobile phone, PageSlice is designed for you. With page-level control and multi-format compatibility, PageSlice is the absolute <strong class="font-bold">best free pdf extractor tools 2026</strong> has to offer, eliminating the need to ever upload sensitive documents to third-party servers.
-              </p>
-            </header>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs font-inter leading-relaxed">
-              <!-- Column 1 -->
-              <div class="space-y-6">
-                <div>
-                  <h3 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">Powerful PDF Page Organizer & PDF Page Delete Capabilities</h3>
-                  <p>
-                    Managing complex PDF documents can be frustrating when you only need a few pages. PageSlice serves as an advanced <strong class="font-semibold">pdf page organizer</strong>, allowing you to visually inspect each page of your documents in real-time. Whether you need to split pages, rearrange them, or execute a <strong class="font-semibold">pdf page delete</strong> command, our interactive interface makes it simple. Just drop your file, choose the pages to keep, or use the tool as a <strong class="font-semibold">pdf page remover</strong> to delete unwanted sheets. Once satisfied, click "Extract" to generate a clean, optimized file instantly.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">Local Conversion: Word, PowerPoint & Images to PDF</h3>
-                  <p>
-                    Beyond basic page extraction, PageSlice is an all-in-one <strong class="font-semibold">free pdf maker</strong> and format converter. It supports instant document transformation directly on your device:
-                  </p>
-                  <ul class="list-disc pl-5 mt-2 space-y-2">
-                    <li><strong class="font-semibold">Photo to PDF Converter:</strong> Need to <strong class="font-semibold">convert photo to pdf</strong>? PageSlice is the fastest <strong class="font-semibold">photo to pdf</strong> processor online. It is fully responsive, answering the popular query of <strong class="font-semibold">how to convert photo to pdf on iphone</strong> or <strong class="font-semibold">how to convert a photo to pdf</strong> on any smartphone. Simply drop your PNG or JPG images, arrange them visually, and extract them as a single document.</li>
-                    <li><strong class="font-semibold">Word Document to PDF:</strong> Easily learn <strong class="font-semibold">how to convert word document to pdf</strong> without Microsoft Office. Simply select your .docx files, and our system compiles them locally.</li>
-                    <li><strong class="font-semibold">PPT to PDF Converter:</strong> Transform PowerPoint .pptx presentations into high-fidelity PDFs instantly using our integrated <strong class="font-semibold">ppt to pdf converter</strong>.</li>
-                  </ul>
-                </div>
-              </div>
-
-              <!-- Column 2 -->
-              <div class="space-y-6">
-                <div>
-                  <h3 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">High-Performance Free PDF Merger</h3>
-                  <p>
-                    Need to merge multiple documents into one? Our built-in <strong class="font-semibold">free pdf merger</strong> is highly optimized. As a robust <strong class="font-semibold">online pdf merger</strong>, PageSlice allows you to append multiple files (PDFs, images, slides, and docs) in a single session. This <strong class="font-semibold">free online pdf merger</strong> lets you drag and drop pages from different source files to arrange them in any sequence. It is the easiest way to utilize a <strong class="font-semibold">pdf merger for free</strong> or perform a <strong class="font-semibold">pdf merger free</strong> operation on your files.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">Best Free PDF Extractor Software Comparison: Online vs. Desktop Download</h3>
-                  <p>
-                    When choosing a tool to manage your files, you might consider a <strong class="font-semibold">free pdf extractor download</strong> or dedicated offline <strong class="font-semibold">free pdf extractor software</strong>. Here is a quick <strong class="font-semibold">best free pdf extractor software comparison</strong> to show why PageSlice is the superior choice:
-                  </p>
-                  <ol class="list-decimal pl-5 mt-2 space-y-2">
-                    <li><strong class="font-semibold">Privacy & Security:</strong> Traditional software download and server-side web platforms risk exposing your documents. PageSlice processes all files inside your web browser using HTML5 features—your files never leave your device.</li>
-                    <li><strong class="font-semibold">Speed & Accessibility:</strong> No installation, sign-ups, or subscriptions. It runs on Mac, Windows, iOS, and Android, making it the <strong class="font-semibold">best free pdf extractor tool 2025 2026</strong> for zero-friction workflows.</li>
-                    <li><strong class="font-semibold">Multi-Format Versatility:</strong> Most basic software only splits PDFs. PageSlice merges, deletes pages, and converts Word docs, PowerPoints, and images simultaneously.</li>
-                  </ol>
-                </div>
-              </div>
-            </div>
-
-            <footer class="border-t border-neutral-800/50 mt-8 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 text-[11px]">
-              <div>
-                <h4 class="font-bold text-primary uppercase font-mono mb-1">How to Convert Photo to PDF on iPhone</h4>
-                <p class="font-inter leading-relaxed">Open PageSlice in Safari or Chrome, tap "Browse Files", select images from the gallery, arrange the order, and click "Extract".</p>
-              </div>
-              <div>
-                <h4 class="font-bold text-primary uppercase font-mono mb-1">How to Convert Word Document to PDF</h4>
-                <p class="font-inter leading-relaxed">Select your DOCX file, wait for local conversion to finish in your browser memory, and download the compiled file.</p>
-              </div>
-              <div>
-                <h4 class="font-bold text-primary uppercase font-mono mb-1">How to Delete PDF Pages</h4>
-                <p class="font-inter leading-relaxed">Drag your PDF, select only the pages you want to keep (effectively deleting the unselected ones), and click the extract button.</p>
-              </div>
-            </footer>
-          </article>
-
-          <!-- On-Page SEO FAQ Accordion/Deck -->
-          <section class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-8 rounded-2xl mt-8 font-mono text-left max-w-none">
-            <header class="border-b border-neutral-800/50 pb-6 mb-6">
-              <span class="text-[10px] text-primary uppercase tracking-widest font-bold">SUPPORT / FAQS</span>
-              <h2 class="text-xl font-bold text-primary uppercase mt-2">Frequently Asked Questions</h2>
-              <p class="text-xs text-mute font-inter mt-1 leading-relaxed">
-                Everything you need to know about extracting pages, merging files, and document privacy.
-              </p>
-            </header>
-
-            <div class="space-y-6 text-xs">
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How can I remove pages from a PDF?</h3>
-                <p class="text-mute font-inter leading-relaxed">PageSlice makes removing pages from a PDF simple. Drag and drop your PDF file onto the page, check only the pages you want to keep, and then click the "Extract Selected Pages" button. The unchecked pages will be removed, creating a new PDF instantly on your device.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> Can I delete pages from a PDF?</h3>
-                <p class="text-mute font-inter leading-relaxed">Yes, you can easily delete pages from any PDF document. Simply load the PDF into PageSlice, select the pages you want to keep, and compile the new document. The unselected pages are effectively deleted.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> Is this Extract PDF tool free to use?</h3>
-                <p class="text-mute font-inter leading-relaxed">Yes! PageSlice is a 100% free online PDF maker and extractor. There are no subscriptions, registration requirements, file limits, or watermarks.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How to extract multiple pages from PDF?</h3>
-                <p class="text-mute font-inter leading-relaxed">To extract multiple pages, upload your PDF to PageSlice. You can select specific pages manually by clicking on their thumbnails, enter a page range (e.g., "1, 3, 5-8") in the Range Input box, or search for text content. When done, click "Extract Selected Pages".</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> Can I extract specific pages from a scanned PDF document?</h3>
-                <p class="text-mute font-inter leading-relaxed">Yes. PageSlice loads and processes scanned PDF documents locally in your browser, allowing you to select and extract any specific page.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How many PDF pages can I extract?</h3>
-                <p class="text-mute font-inter leading-relaxed">There are no page extraction limits. Since PageSlice works entirely client-side using your browser memory, you can extract as many pages as your computer or device can process.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> Is it possible to extract pages from a PDF and save them as a new file?</h3>
-                <p class="text-mute font-inter leading-relaxed">Yes. When you click "Extract Selected Pages", PageSlice generates a new, separate PDF file in your browser memory and triggers an automatic download, saving the extracted pages as a new file.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> Is my data safe and private when using the Extract PDF tool?</h3>
-                <p class="text-mute font-inter leading-relaxed">Absolutely. PageSlice is a privacy-first, client-side tool. Your documents are never uploaded to any server. All processing, decryption, conversion, and compilation occur locally on your machine.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How do I separate pages from a PDF?</h3>
-                <p class="text-mute font-inter leading-relaxed">Upload your PDF to PageSlice, choose the pages you wish to split or keep, and compile them. You can also add more files to merge them or rearrange their order.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How to merge PDF files?</h3>
-                <p class="text-mute font-inter leading-relaxed">To merge PDF files, drag and drop multiple PDF documents onto the PageSlice upload box. You can then drag to rearrange pages from different files into your desired order, select all of them, and click "Extract Selected Pages" to merge them into a single file.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How can I merge PDFs offline?</h3>
-                <p class="text-mute font-inter leading-relaxed">PageSlice is designed to work client-side. Once the page is loaded in your browser, the document processing code runs offline. Your files never leave your computer, allowing you to merge PDFs without an internet connection.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How can I merge PDF files on a Mac?</h3>
-                <p class="text-mute font-inter leading-relaxed">Open PageSlice in any web browser on your Mac, drag and drop the PDF files you want to combine, arrange the pages, and click "Extract Selected Pages" to save the merged document.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> Can I merge PDFs on mobile devices?</h3>
-                <p class="text-mute font-inter leading-relaxed">Yes! PageSlice is fully responsive. You can open PageSlice in your mobile browser (such as Safari on iOS or Chrome on Android) and upload, arrange, and merge PDFs directly on your phone or tablet.</p>
-              </div>
-
-              <div class="border-b border-neutral-800/50 pb-6 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> How to merge multiple Word documents?</h3>
-                <p class="text-mute font-inter leading-relaxed">PageSlice supports DOCX files. Drag and drop multiple Word documents onto the page. They will be converted to PDF locally in your browser, allowing you to select, reorder, and merge pages from them into a single PDF.</p>
-              </div>
-
-              <div class="pb-2 text-left">
-                <h3 class="text-sm font-bold text-white uppercase tracking-wide mb-2"><span class="text-primary font-bold">Q /</span> Is it possible to merge PDF and JPG files together?</h3>
-                <p class="text-mute font-inter leading-relaxed">Yes! PageSlice lets you merge different formats simultaneously. You can upload PDFs, JPG/PNG images, Word documents, and PowerPoint slides in one session, arrange their pages in any order, and merge them into one PDF.</p>
-              </div>
-            </div>
+          <section class="mt-8 grid gap-5 md:grid-cols-2" aria-label="PageSlice walkthrough">
+            <article class="rounded-2xl border border-neutral-800 bg-canvas/60 p-6">
+              <h2 class="text-lg font-bold text-primary">Try a four-page example</h2>
+              <p class="mt-3 text-sm leading-relaxed text-mute">Imagine submitting an assignment without its cover sheet or private appendix. This sample has four labeled pages: Cover, Notes, Checklist, and Appendix. No upload or account is needed to try it.</p>
+              <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-white">
+                <li>Open the practice PDF below.</li>
+                <li>Enter <code>2-3</code> in the page range box, or select Notes and Checklist on the grid.</li>
+                <li>Extract the selected pages and open the result. It should contain only Notes and Checklist, in that order.</li>
+              </ol>
+              <button id="sample-btn" type="button" class="mt-5 rounded-xl border border-primary px-4 py-2 text-sm font-bold text-primary hover:bg-primary/10">Open practice PDF</button>
+            </article>
+            <article class="rounded-2xl border border-neutral-800 bg-canvas/60 p-6">
+              <h2 class="text-lg font-bold text-primary">Choose the right workflow</h2>
+              <ul class="mt-3 space-y-3 text-sm leading-relaxed text-mute">
+                <li><a class="text-primary underline" href="/guides/how-to-extract-pdf-pages/">Extract a page range</a> when you want a smaller copy without changing the original.</li>
+                <li><a class="text-primary underline" href="/guides/how-to-merge-pdf-files/">Merge files in a specific order</a> when a form requires a single document.</li>
+                <li><a class="text-primary underline" href="/guides/how-to-convert-images-to-pdf/">Combine photos and scans</a> into one PDF. Rotate images before importing if needed.</li>
+                <li><a class="text-primary underline" href="/guides/how-to-convert-word-to-pdf/">Use Office text extraction</a> for plain content. Export to PDF in Office first if formatting matters.</li>
+              </ul>
+              <p class="mt-4 text-sm text-mute">Password-protected PDFs aren’t supported. Scanned pages can be copied, but text search needs a text layer. <a href="/guides/" class="text-primary underline">See all guides and limitations.</a></p>
+            </article>
           </section>
-
-          <!-- Schema JSON-LD for FAQ Page -->
-          <script type="application/ld+json" is:inline>
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "How can I remove pages from a PDF?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "PageSlice makes removing pages from a PDF simple. Drag and drop your PDF file onto the page, check only the pages you want to keep, and then click the \"Extract Selected Pages\" button. The unchecked pages will be removed, creating a new PDF instantly on your device."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I delete pages from a PDF?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes, you can easily delete pages from any PDF document. Simply load the PDF into PageSlice, select the pages you want to keep, and compile the new document. The unselected pages are effectively deleted."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is this Extract PDF tool free to use?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes! PageSlice is a 100% free online PDF maker and extractor. There are no subscriptions, registration requirements, file limits, or watermarks."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How to extract multiple pages from PDF?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "To extract multiple pages, upload your PDF to PageSlice. You can select specific pages manually by clicking on their thumbnails, enter a page range (e.g., \"1, 3, 5-8\") in the Range Input box, or search for text content. When done, click \"Extract Selected Pages\"."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I extract specific pages from a scanned PDF document?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. PageSlice loads and processes scanned PDF documents locally in your browser, allowing you to select and extract any specific page."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How many PDF pages can I extract?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "There are no page extraction limits. Since PageSlice works entirely client-side using your browser memory, you can extract as many pages as your computer or device can process."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is it possible to extract pages from a PDF and save them as a new file?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. When you click \"Extract Selected Pages\", PageSlice generates a new, separate PDF file in your browser memory and triggers an automatic download, saving the extracted pages as a new file."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is my data safe and private when using the Extract PDF tool?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Absolutely. PageSlice is a privacy-first, client-side tool. Your documents are never uploaded to any server. All processing, decryption, conversion, and compilation occur locally on your machine."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I separate pages from a PDF?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Upload your PDF to PageSlice, choose the pages you wish to split or keep, and compile them. You can also add more files to merge them or rearrange their order."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How to merge PDF files?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "To merge PDF files, drag and drop multiple PDF documents onto the PageSlice upload box. You can then drag to rearrange pages from different files into your desired order, select all of them, and click \"Extract Selected Pages\" to merge them into a single file."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How can I merge PDFs offline?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "PageSlice is designed to work client-side. Once the page is loaded in your browser, the document processing code runs offline. Your files never leave your computer, allowing you to merge PDFs without an internet connection."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How can I merge PDF files on a Mac?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Open PageSlice in any web browser on your Mac, drag and drop the PDF files you want to combine, arrange the pages, and click \"Extract Selected Pages\" to save the merged document."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I merge PDFs on mobile devices?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes! PageSlice is fully responsive. You can open PageSlice in your mobile browser (such as Safari on iOS or Chrome on Android) and upload, arrange, and merge PDFs directly on your phone or tablet."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How to merge multiple Word documents?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "PageSlice supports DOCX files. Drag and drop multiple Word documents onto the page. They will be converted to PDF locally in your browser, allowing you to select, reorder, and merge pages from them into a single PDF."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Is it possible to merge PDF and JPG files together?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes! PageSlice lets you merge different formats simultaneously. You can upload PDFs, JPG/PNG images, Word documents, and PowerPoint slides in one session, arrange their pages in any order, and merge them into one PDF."
-                }
-              }
-            ]
-          }
-          </script>
+          <noscript><p class="mt-5 text-white">The PDF workspace needs JavaScript. <a href="/guides/" class="text-primary underline">The guides are still available.</a></p></noscript>
         </section>
 
-        <!-- STATE 2: Extraction Dashboard (Hidden initially) -->
         <section id="dashboard-section" class="hidden w-full flex-1 flex flex-col animate-fade-in text-left">
           
           <!-- Control Panel Bar -->
@@ -553,65 +233,10 @@ import Footer from '../components/Footer.astro';
       <Footer />
     </div>
 
-    <!-- STATE 3: Local Decryption Console Modal -->
-    <div 
-      id="decrypt-modal" 
-      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-canvas-soft/80 backdrop-blur-md"
-    >
-      <div class="border border-neutral-800 bg-canvas p-6 sm:p-8 rounded-2xl max-w-md w-full text-center relative overflow-hidden shadow-2xl animate-fade-in">
-        <!-- Matrix grid overlay -->
-        <div class="absolute inset-0 spacex-grid opacity-5 pointer-events-none"></div>
-
-        <div class="relative z-10 flex flex-col items-center">
-          <div class="h-14 w-14 mb-4 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-primary glow-primary">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </div>
-
-          <h2 class="text-md font-mono font-bold tracking-widest text-white uppercase mb-2">
-            ACCESS RESTRICTED
-          </h2>
-          <p class="text-xs text-mute font-mono uppercase tracking-wider mb-6">
-            Document <span id="decrypt-filename" class="text-primary font-bold">file.pdf</span> requires decryption code
-          </p>
-
-          <!-- Input fields -->
-          <div class="w-full flex flex-col gap-4">
-            <input 
-              type="password" 
-              id="decrypt-password-input" 
-              placeholder="ENTER DECRYPTION PASSWORD…" 
-              aria-label="Enter decryption password"
-              class="font-mono text-center text-sm bg-canvas-soft border border-neutral-800 hover:border-neutral-700 focus:border-primary focus:outline-none rounded-xl px-4 py-3 text-white placeholder:text-neutral-700 transition-all uppercase tracking-widest"
-            />
-            <div id="decrypt-error" class="hidden text-xs text-negative font-mono uppercase tracking-wider">
-              AUTHORIZATION DENIED - RETRY
-            </div>
-            
-            <div class="flex items-center gap-3 mt-2">
-              <button 
-                id="decrypt-cancel-btn" 
-                class="flex-1 border border-neutral-800 hover:border-red-500/50 hover:bg-red-500/10 text-mute hover:text-red-400 transition-all rounded-xl py-3 text-xs font-mono uppercase tracking-wider"
-              >
-                Abort
-              </button>
-              <button 
-                id="decrypt-submit-btn" 
-                class="flex-1 bg-primary text-on-primary hover:bg-primary-active active:scale-95 transition-all rounded-xl py-3 text-xs font-mono font-bold uppercase tracking-wider glow-primary hover:glow-primary-strong"
-              >
-                Unlock
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- STATE 4: Local Page Text Editor Modal -->
     <div 
-      id="edit-modal" 
-      class="hidden fixed inset-0 z-50 bg-canvas-soft/80 backdrop-blur-md animate-fade-in sm:items-center sm:justify-center sm:p-4"
+      id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title"
+      class="hidden fixed inset-0 z-[60] bg-canvas-soft/80 backdrop-blur-md animate-fade-in sm:items-center sm:justify-center sm:p-4"
     >
       <div class="border-0 sm:border border-neutral-800 bg-canvas rounded-none sm:rounded-2xl max-w-5xl w-full flex flex-col h-full sm:h-[90vh] relative shadow-2xl">
         <!-- Matrix grid overlay -->
@@ -767,8 +392,8 @@ import Footer from '../components/Footer.astro';
 
     <!-- STATE 5: Full Page Preview Overlay -->
     <div 
-      id="preview-overlay" 
-      class="hidden fixed inset-0 z-[60] bg-canvas-soft/95 backdrop-blur-md animate-fade-in flex flex-col"
+      id="preview-overlay" role="dialog" aria-modal="true" aria-labelledby="preview-title"
+      class="hidden fixed inset-0 z-[70] bg-canvas-soft/95 backdrop-blur-md animate-fade-in flex flex-col"
     >
       <!-- Preview Header -->
       <div class="flex items-center justify-between px-4 py-3 border-b border-neutral-800 bg-canvas/80 shrink-0">
@@ -983,12 +608,6 @@ import Footer from '../components/Footer.astro';
   }
 
 
-  // Decryption state tracking
-  let pendingFilesList: File[] | null = null;
-  let pendingFileIndex = 0;
-  let pendingFile: File | null = null;
-  let filePasswords: { [key: number]: string } = {};
-  let pendingIsAppend = false;
 
   // Element Selectors
   const dropzone = document.getElementById('dropzone') as HTMLElement;
@@ -1018,12 +637,6 @@ import Footer from '../components/Footer.astro';
   const addFilesInput = document.getElementById('add-files-input') as HTMLInputElement;
 
   // Decryption Overlay Elements
-  const decryptModal = document.getElementById('decrypt-modal') as HTMLElement;
-  const decryptFilename = document.getElementById('decrypt-filename') as HTMLElement;
-  const decryptPasswordInput = document.getElementById('decrypt-password-input') as HTMLInputElement;
-  const decryptError = document.getElementById('decrypt-error') as HTMLElement;
-  const decryptCancelBtn = document.getElementById('decrypt-cancel-btn') as HTMLButtonElement;
-  const decryptSubmitBtn = document.getElementById('decrypt-submit-btn') as HTMLButtonElement;
 
   // Sticky Action Footer
   const stickyFooter = document.getElementById('sticky-footer') as HTMLElement;
@@ -1097,12 +710,22 @@ import Footer from '../components/Footer.astro';
     // PDF Compile Execution
     extractBtn.addEventListener('click', executeExtraction);
 
-    // Decryption Dialog submissions
-    decryptSubmitBtn.addEventListener('click', submitPassword);
-    decryptPasswordInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submitPassword();
+    document.getElementById('sample-btn')?.addEventListener('click', async () => {
+      if (processingFiles) return;
+      const sample = await PDFDocument.create();
+      const font = await sample.embedFont(StandardFonts.Helvetica);
+      for (const [title, text] of [
+        ['Cover', 'Practice assignment: keep the Notes and Checklist pages only.'],
+        ['Notes', 'Check the page preview before submitting an assignment.'],
+        ['Checklist', 'Confirm the exported PDF has two pages in the right order.'],
+        ['Appendix', 'This page is for practice and should not be in the selected export.'],
+      ]) {
+        const page = sample.addPage([612, 792]);
+        page.drawText(title, { font, size: 32, x: 54, y: 716 });
+        page.drawText(text, { font, size: 14, x: 54, y: 670 });
+      }
+      await processFiles([new File([await sample.save()], 'pageslice-practice.pdf', { type: 'application/pdf' })]);
     });
-    decryptCancelBtn.addEventListener('click', abortDecryption);
 
     // Edit pages control button click
     const editPagesBtn = document.getElementById('edit-pages-btn') as HTMLButtonElement;
@@ -1217,11 +840,13 @@ import Footer from '../components/Footer.astro';
   }
 
   // DOCX to PDF converter client-side using XML parsing via JSZip
-  async function convertDocxToPdf(arrayBuffer: ArrayBuffer): Promise<ArrayBuffer> {
+  async function convertDocxToPdf(arrayBuffer: ArrayBuffer): Promise<Uint8Array<ArrayBuffer>> {
     // @ts-ignore
     const JSZip = window.JSZip;
     const zip = await JSZip.loadAsync(arrayBuffer);
-    const docXml = await zip.file("word/document.xml").async("string");
+    const body = zip.file("word/document.xml");
+    if (!body) throw new Error("No supported document text found.");
+    const docXml = await body.async("string");
     
     const parser = new DOMParser();
     const xmlDoc = parser.parseFromString(docXml, "text/xml");
@@ -1248,6 +873,7 @@ import Footer from '../components/Footer.astro';
       lines.push('');
     }
 
+    if (!lines.some(line => line.trim())) throw new Error("No supported document text found.");
     const newPdfDoc = await PDFDocument.create();
     const font = await newPdfDoc.embedFont(StandardFonts.Helvetica);
     const linesPerPage = 35;
@@ -1274,7 +900,7 @@ import Footer from '../components/Footer.astro';
   }
 
   // PPTX to PDF converter client-side using slides XML parsing via JSZip
-  async function convertPptxToPdf(arrayBuffer: ArrayBuffer): Promise<ArrayBuffer> {
+  async function convertPptxToPdf(arrayBuffer: ArrayBuffer): Promise<Uint8Array<ArrayBuffer>> {
     // @ts-ignore
     const JSZip = window.JSZip;
     const zip = await JSZip.loadAsync(arrayBuffer);
@@ -1289,10 +915,7 @@ import Footer from '../components/Footer.astro';
     const newPdfDoc = await PDFDocument.create();
     const font = await newPdfDoc.embedFont(StandardFonts.Helvetica);
 
-    if (slideFiles.length === 0) {
-      const page = newPdfDoc.addPage([792, 612]);
-      page.drawText("EMPTY PRESENTATION SLIDES", { x: 100, y: 300, size: 24, font });
-    }
+    if (slideFiles.length === 0) throw new Error("No supported slides found.");
 
     for (const slideFile of slideFiles) {
       const slideXml = await zip.file(slideFile).async("string");
@@ -1346,7 +969,7 @@ import Footer from '../components/Footer.astro';
   }
 
   // Image to PDF compilation client-side
-  async function convertImageToPdf(arrayBuffer: ArrayBuffer, fileName: string): Promise<ArrayBuffer> {
+  async function convertImageToPdf(arrayBuffer: ArrayBuffer, fileName: string): Promise<Uint8Array<ArrayBuffer>> {
     const newPdfDoc = await PDFDocument.create();
     let image;
     
@@ -1369,102 +992,53 @@ import Footer from '../components/Footer.astro';
     return await newPdfDoc.save();
   }
 
-  // Core Processing Flow for Multiple Files
+  let processingFiles = false;
+
+  // Keep the previous workspace intact if any file in an append batch fails.
   async function processFiles(files: FileList | File[], append = false) {
-    // Show temporary spinner in button
+    if (processingFiles || files.length === 0) return;
+    processingFiles = true;
     const activeBtn = append ? addFilesBtn : browseBtn;
-    if (activeBtn) {
-      activeBtn.textContent = 'LOADING…';
-      activeBtn.disabled = true;
-    }
+    activeBtn.textContent = 'LOADING…';
+    activeBtn.disabled = true;
+    resetBtn.disabled = true;
     hideError();
 
-    if (!append) {
-      // Reset states
-      loadedFiles = [];
-      loadedPdfDocs = [];
-      loadedPdfJsDocs = [];
-      virtualPages = [];
-      pageOrder = [];
-      selectedPages.clear();
-      filePasswords = {};
-    }
-
-    const newFilesArray = Array.from(files);
+    if (!append) resetState();
     const startIndex = loadedFiles.length;
-    
-    // Add to loaded files list
-    if (append) {
-      loadedFiles = [...loadedFiles, ...newFilesArray];
-    } else {
-      loadedFiles = newFilesArray;
-    }
-
-    let totalBytes = loadedFiles.reduce((acc, f) => acc + f.size, 0);
+    const previousPages = virtualPages;
+    const previousOrder = pageOrder;
+    const newFiles = Array.from(files);
+    let currentFile: File | undefined;
 
     try {
-      // Process new files sequentially
-      for (let i = 0; i < newFilesArray.length; i++) {
-        const file = newFilesArray[i];
-        const f = startIndex + i; // absolute file index
-        
+      for (const [i, file] of newFiles.entries()) {
+        currentFile = file;
+        const f = startIndex + i;
         if (!/\.(pdf|docx|pptx|png|jpe?g)$/i.test(file.name)) {
-          showError(`FILE FORMAT ERROR: "${file.name}" is not supported. Use PDF, DOCX, PPTX, or Images.`);
-          return;
+          throw new Error('Unsupported format. Choose PDF, DOCX, PPTX, PNG, or JPG.');
         }
+        let data = new Uint8Array(await file.arrayBuffer());
+        if (/\.docx$/i.test(file.name)) data = await convertDocxToPdf(data.buffer);
+        else if (/\.pptx$/i.test(file.name)) data = await convertPptxToPdf(data.buffer);
+        else if (/\.(png|jpe?g)$/i.test(file.name)) data = await convertImageToPdf(data.buffer, file.name);
 
-        let arrayBuffer = await file.arrayBuffer();
-
-        // Perform client-side conversions if not PDF
-        if (file.name.toLowerCase().endsWith('.docx')) {
-          arrayBuffer = await convertDocxToPdf(arrayBuffer);
-        } else if (file.name.toLowerCase().endsWith('.pptx')) {
-          arrayBuffer = await convertPptxToPdf(arrayBuffer);
-        } else if (/\.(png|jpe?g)$/i.test(file.name)) {
-          arrayBuffer = await convertImageToPdf(arrayBuffer, file.name);
-        }
-
-        // Load PDF via pdf-lib for compilation (slice buffer to avoid detachment)
-        const libBuffer = arrayBuffer.slice(0);
-        const filePassword = filePasswords[f] || '';
-        let pdfLibDoc;
-        try {
-          pdfLibDoc = await PDFDocument.load(libBuffer, { 
-            updateMetadata: false,
-            password: filePassword
-          });
-        } catch (libErr: any) {
-          if (libErr.message.includes('Password') || libErr.message.includes('encrypted') || libErr.message.includes('decrypt')) {
-            showDecryptionPromptForFile(file, newFilesArray, f, append);
-            return;
-          }
-          throw libErr;
-        }
-
+        const pdfLibDoc = await PDFDocument.load(data, { updateMetadata: false });
         const filePagesCount = pdfLibDoc.getPageCount();
-        if (filePagesCount === 0) continue;
+        if (!filePagesCount) throw new Error('No pages found.');
 
-        // Load PDF via PDF.js for rendering thumbnails
-        // @ts-ignore
+        // @ts-ignore PDF.js is loaded only on the workspace route.
         const pdfjsLib = window.pdfjsLib;
+        if (!pdfjsLib) throw new Error('The PDF preview library could not load. Refresh and try again.');
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        const jsDocBuffer = arrayBuffer.slice(0);
-        
+        const loadingTask = pdfjsLib.getDocument({ data: data.slice(), isEvalSupported: false });
         let pdfJsDoc;
         try {
-          const loadingTask = pdfjsLib.getDocument({ 
-            data: jsDocBuffer,
-            password: filePassword
-          });
           pdfJsDoc = await loadingTask.promise;
-        } catch (jsErr: any) {
-          if (jsErr.name === 'PasswordException') {
-            showDecryptionPromptForFile(file, newFilesArray, f, append);
-            return;
-          }
-          throw jsErr;
+        } catch (error) {
+          void loadingTask.destroy().catch(() => {});
+          throw error;
         }
-
         loadedPdfDocs[f] = pdfLibDoc;
         loadedPdfJsDocs[f] = pdfJsDoc;
 
@@ -1505,6 +1079,9 @@ import Footer from '../components/Footer.astro';
       if (totalVirtualPages === 0) {
         throw new Error('No pages found in uploaded files.');
       }
+
+      loadedFiles = [...loadedFiles, ...newFiles];
+      const totalBytes = loadedFiles.reduce((sum, file) => sum + file.size, 0);
 
       // Update Metadata readout UI
       let activeFileNameText = '';
@@ -1551,15 +1128,23 @@ import Footer from '../components/Footer.astro';
 
       // Show toast notification to drag-reorder pages
       showToast();
-    } catch (err) {
-      console.error(err);
-      showError('PARSING ERROR: Unable to read file data locally. Document may be encrypted or corrupted.');
-      resetState();
+    } catch (error) {
+      for (const doc of loadedPdfJsDocs.splice(startIndex)) void doc?.destroy().catch(() => {});
+      loadedPdfDocs.length = startIndex;
+      loadedFiles.length = startIndex;
+      virtualPages = previousPages;
+      pageOrder = previousOrder;
+      const message = error instanceof Error ? error.message : '';
+      const explanation = /encrypt|password/i.test(message)
+        ? 'Password-protected PDFs can’t be exported here. Open the original with an authorized PDF reader and export an unlocked copy if you have permission.'
+        : /Unsupported format|preview library|No pages|No supported/.test(message) ? message
+        : 'This file could not be read. Check that it opens in its original app and try another copy.';
+      showError(`${currentFile?.name ? currentFile.name + ': ' : ''}${explanation}`);
     } finally {
-      if (activeBtn) {
-        activeBtn.textContent = append ? 'Add Files' : 'Browse Files';
-        activeBtn.disabled = false;
-      }
+      processingFiles = false;
+      activeBtn.textContent = append ? 'Add Files' : 'Browse Files';
+      activeBtn.disabled = false;
+      resetBtn.disabled = false;
     }
   }
 
@@ -1616,19 +1201,18 @@ import Footer from '../components/Footer.astro';
 
         <!-- Monospace index footer containing multi-file references -->
         <div class="flex flex-col gap-0.5 text-left">
-          <div class="text-[8px] font-mono text-primary truncate max-w-full uppercase tracking-wider" title="${vp.fileName}">
-            ${vp.fileName}
+          <div class="text-[8px] font-mono text-primary truncate max-w-full uppercase tracking-wider" data-file-label>
           </div>
           <div class="flex justify-between items-center text-[10px] font-mono text-mute mt-auto">
             <span>PAGE ${String(vp.pageIndex + 1).padStart(2, '0')}</span>
             <!-- Mobile move actions -->
-            <div class="flex items-center gap-1 lg:hidden">
-              <button class="card-move-left-btn p-1 text-mute hover:text-primary transition-colors cursor-pointer" title="Move Left">
+            <div class="flex items-center gap-1">
+              <button class="card-move-left-btn disabled:opacity-25 p-1 text-mute hover:text-primary transition-colors cursor-pointer" type="button" title="Move earlier" aria-label="Move page earlier">
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
-              <button class="card-move-right-btn p-1 text-mute hover:text-primary transition-colors cursor-pointer" title="Move Right">
+              <button class="card-move-right-btn disabled:opacity-25 p-1 text-mute hover:text-primary transition-colors cursor-pointer" type="button" title="Move later" aria-label="Move page later">
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
@@ -1664,13 +1248,15 @@ import Footer from '../components/Footer.astro';
       // Add click events for mobile move controls
       const moveLeftBtn = card.querySelector('.card-move-left-btn');
       const moveRightBtn = card.querySelector('.card-move-right-btn');
-      if (moveLeftBtn) {
+      if (moveLeftBtn instanceof HTMLButtonElement) {
+        moveLeftBtn.disabled = visualIndex === 0;
         moveLeftBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           movePageInOrder(visualIndex, -1);
         });
       }
-      if (moveRightBtn) {
+      if (moveRightBtn instanceof HTMLButtonElement) {
+        moveRightBtn.disabled = visualIndex === pageOrder.length - 1;
         moveRightBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           movePageInOrder(visualIndex, 1);
@@ -1680,6 +1266,11 @@ import Footer from '../components/Footer.astro';
       // Hook up native HTML5 Drag and Drop event listeners
       setupDragEvents(card, virtualIndex);
       
+      const fileLabel = card.querySelector<HTMLElement>('[data-file-label]');
+      if (fileLabel) {
+        fileLabel.title = vp.fileName;
+        fileLabel.textContent = vp.fileName;
+      }
       pagesGrid.appendChild(card);
 
       // Re-sync visual selections
@@ -1715,6 +1306,7 @@ import Footer from '../components/Footer.astro';
     });
 
     card.addEventListener('dragend', () => {
+      draggedIndex = null;
       card.classList.remove('opacity-50', 'scale-95', 'border-primary/50');
       
       // Clean up drop outlines across cards
@@ -1750,6 +1342,7 @@ import Footer from '../components/Footer.astro';
         // Swap indices sequences
         pageOrder.splice(fromIndex, 1);
         pageOrder.splice(toIndex, 0, draggedIndex);
+        draggedIndex = null;
 
         // Re-draw grid to visually map new order sequence
         renderPagesGrid();
@@ -1815,54 +1408,6 @@ import Footer from '../components/Footer.astro';
   }
 
   // Decryption Prompt Modal Helpers
-  function showDecryptionPromptForFile(file: File, files: File[], index: number, append = false) {
-    pendingFile = file;
-    pendingFilesList = files;
-    pendingFileIndex = index;
-    pendingIsAppend = append;
-    
-    decryptFilename.textContent = file.name;
-    decryptPasswordInput.value = '';
-    decryptError.classList.add('hidden');
-    decryptModal.classList.remove('hidden');
-    decryptPasswordInput.focus();
-
-    // Reset browse button state
-    const activeBtn = append ? addFilesBtn : browseBtn;
-    if (activeBtn) {
-      activeBtn.textContent = append ? 'Add Files' : 'Browse Files';
-      activeBtn.disabled = false;
-    }
-  }
-
-  function hideDecryptionPrompt() {
-    decryptModal.classList.add('hidden');
-    pendingFile = null;
-    pendingFilesList = null;
-  }
-
-  function submitPassword() {
-    const password = decryptPasswordInput.value;
-    if (pendingFile && pendingFilesList) {
-      decryptError.classList.add('hidden');
-      filePasswords[pendingFileIndex] = password;
-      
-      if (pendingIsAppend) {
-        const countBeforeAppend = pendingFileIndex - pendingFilesList.indexOf(pendingFile);
-        loadedFiles = loadedFiles.slice(0, countBeforeAppend);
-      }
-      
-      processFiles(pendingFilesList, pendingIsAppend);
-    }
-  }
-
-  function abortDecryption() {
-    hideDecryptionPrompt();
-    resetState();
-    pdfInput.value = '';
-    addFilesInput.value = '';
-  }
-
   // ==========================================
   // PDF Editing and Font Mapping Module
   // ==========================================
@@ -2491,16 +2036,22 @@ import Footer from '../components/Footer.astro';
           listItem.innerHTML = `
             <div class="flex justify-between items-center text-[8px] font-mono text-mute uppercase">
               <span>Segment #${idx + 1}</span>
-              <span class="text-primary truncate max-w-[120px]" title="${fontFamilyName}">${fontFamilyName || 'Helvetica'}</span>
+              <span class="text-primary truncate max-w-[120px]" data-font-label></span>
             </div>
             <textarea 
               class="w-full text-xs bg-canvas border border-neutral-800 focus:border-primary focus:outline-none rounded-lg p-2 text-white placeholder:text-neutral-700 transition-all resize-y min-h-[120px] font-sans"
               data-index="${idx}"
               rows="4"
-            >${editItem.editedText}</textarea>
+            ></textarea>
           `;
           
           const textarea = listItem.querySelector('textarea') as HTMLTextAreaElement;
+          textarea.value = editItem.editedText;
+          const fontLabel = listItem.querySelector<HTMLElement>('[data-font-label]');
+          if (fontLabel) {
+            fontLabel.textContent = fontFamilyName || 'Helvetica';
+            fontLabel.title = fontFamilyName || 'Helvetica';
+          }
           
           // Click on canvas highlight box focuses and scrolls the corresponding sidebar textarea into view
           highlightBox.addEventListener('click', () => {
@@ -3208,13 +2759,13 @@ import Footer from '../components/Footer.astro';
         let start = parseInt(startStr, 10);
         let end = parseInt(endStr, 10);
         
-        if (isNaN(start) || isNaN(end)) continue;
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end)) continue;
         
         if (start > end) {
           [start, end] = [end, start];
         }
 
-        for (let p = start; p <= end; p++) {
+        for (let p = Math.max(1, start); p <= Math.min(totalVirtualPages, end); p++) {
           if (p >= 1 && p <= totalVirtualPages) {
             const virtualIndex = pageOrder[p - 1];
             const vp = virtualPages[virtualIndex];
@@ -3261,11 +2812,12 @@ import Footer from '../components/Footer.astro';
     });
 
     if (matchCount > 0) {
-      searchSelectBtn.textContent = `Select ${matchCount}`;
+      searchSelectBtn.textContent = `Add ${matchCount}`;
       searchSelectBtn.classList.remove('hidden');
       
       // Select search matches handler
       searchSelectBtn.onclick = () => {
+        rangeInput.value = '';
         matchingIds.forEach((id) => {
           selectedPages.add(id);
           setCardSelectedVisual(id, true);
@@ -3431,6 +2983,7 @@ import Footer from '../components/Footer.astro';
   }
 
   function resetState() {
+    for (const doc of loadedPdfJsDocs) void doc?.destroy().catch(() => {});
     loadedFiles = [];
     loadedPdfDocs = [];
     loadedPdfJsDocs = [];
@@ -3438,15 +2991,10 @@ import Footer from '../components/Footer.astro';
     pageOrder = [];
     selectedPages.clear();
     pageEdits = {};
-    pendingFile = null;
-    pendingFilesList = null;
-    filePasswords = {};
-    pendingIsAppend = false;
     rangeInput.value = '';
     searchInput.value = '';
     searchSelectBtn.classList.add('hidden');
     updateStickyFooter();
-    hideDecryptionPrompt();
 
     // Reset Edit Pages button visibility
     const editPagesBtn = document.getElementById('edit-pages-btn') as HTMLButtonElement;
@@ -3460,16 +3008,12 @@ import Footer from '../components/Footer.astro';
     errorMessage.textContent = msg;
     errorBanner.classList.remove('hidden');
     errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    
-    if (pendingFile) {
-      decryptError.classList.remove('hidden');
-    }
+
   }
 
   // Hide errors
   function hideError() {
     errorBanner.classList.add('hidden');
-    decryptError.classList.add('hidden');
   }
 
   function formatBytes(bytes: number, decimals = 2) {

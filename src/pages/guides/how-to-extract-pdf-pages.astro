@@ -1,108 +1,15 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import Guide from '../../layouts/Guide.astro';
 ---
 
-<Layout title="How to Extract Pages from a PDF: A Step-by-Step Guide | PageSlice" description="Learn how to split, organize, and extract specific pages from any PDF document safely on your device without uploading files to remote servers.">
-  <main class="spacex-bg min-h-screen text-white relative overflow-hidden flex flex-col font-inter selection:bg-primary selection:text-on-primary">
-    <!-- Top Decorative Line -->
-    <div class="h-1 bg-gradient-to-right from-primary/20 via-primary to-primary/20 w-full"></div>
-
-    <div class="max-w-6xl w-full mx-auto px-4 py-8 sm:px-6 lg:px-8 flex-1 flex flex-col relative z-10">
-      <Header />
-
-      <!-- Back to Guides link -->
-      <nav class="mb-4">
-        <a href="/guides" class="inline-flex items-center text-xs font-mono text-primary hover:text-primary-active transition-colors">
-          <svg class="h-3 w-3 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          BACK TO GUIDES
-        </a>
-      </nav>
-
-      <!-- Content Section -->
-      <section class="border border-neutral-800 bg-canvas/40 backdrop-blur-md p-8 rounded-2xl flex-1 font-mono text-left max-w-none text-mute">
-        <header class="border-b border-neutral-800/50 pb-6 mb-6">
-          <span class="text-[10px] text-primary uppercase tracking-widest font-bold">GUIDE // EXTRACTION</span>
-          <h1 class="text-xl font-bold text-primary uppercase mt-2">How to Extract Pages from a PDF</h1>
-          <p class="text-xs font-inter mt-3 leading-relaxed">
-            A comprehensive, step-by-step manual on splitting, organizing, and selecting specific pages from any PDF document locally and securely.
-          </p>
-        </header>
-
-        <div class="space-y-6 text-xs font-inter leading-relaxed">
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">1. Understanding PDF Page Extraction</h2>
-            <p>
-              PDF page extraction is the process of selecting one or more pages from a larger PDF document and compiling them into a new, separate file. This is highly useful for separating multi-chapter ebooks, isolating invoices from financial records, extracting certificates from student portfolios, or removing redundant blank pages.
-            </p>
-            <p class="mt-2">
-              Unlike traditional cloud utilities that require you to upload files to a remote server, PageSlice uses <strong class="font-semibold text-white">on-device processing</strong>. This ensures that the contents of your files are never exposed to intermediate networks, third parties, or storage volumes.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">2. Step-by-Step Extraction Walkthrough</h2>
-            <p>
-              To extract pages from your document using PageSlice, follow these three simple steps:
-            </p>
-            <ol class="list-decimal pl-5 mt-2 space-y-2">
-              <li>
-                <strong class="font-semibold text-white">Upload Your File:</strong> Drag and drop your target PDF file onto the main dropzone box on the home page, or click the "Browse Files" button to select a file from your system explorer.
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Select Target Pages:</strong> Once loaded, you will see visual thumbnail cards for every page in the document. You can select pages in three convenient ways:
-                <ul class="list-disc pl-5 mt-1.5 space-y-1.5 text-mute">
-                  <li><strong class="text-white font-medium">Manual Selection:</strong> Click directly on individual page thumbnail cards. A green outline and checkbox will confirm your selection.</li>
-                  <li><strong class="text-white font-medium">Range Selection:</strong> In the control bar input box, type specific page intervals (e.g., <code class="bg-neutral-900 px-1 py-0.5 rounded text-primary">1, 3, 5-8</code>) to automatically select multiple sheets.</li>
-                  <li><strong class="text-white font-medium">Text Search:</strong> Type text keywords into the search bar. The tool will parse page contents locally and highlight match cards, letting you select them instantly.</li>
-                </ul>
-              </li>
-              <li>
-                <strong class="font-semibold text-white">Compile and Download:</strong> Review your selection list. Click the "Extract Selected Pages" button in the bottom floating toolbar. PageSlice compiles a fresh document inside browser tab memory and prompts an immediate download.
-              </li>
-            </ol>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">3. Advanced Arranging & Reordering</h2>
-            <p>
-              Often, extraction isn't just about deleting pages—it is about organizing them. If you need to rearrange the sequence of pages, drag and drop the page cards on the dashboard grid. The newly arranged order determines the exact layout sequence of the output compiled PDF. 
-            </p>
-            <p class="mt-2">
-              You can also use the "Select All", "Clear Selection" (None), and "Invert" buttons to toggle selection structures rapidly across long documents containing hundreds of sheets.
-            </p>
-          </div>
-
-          <div>
-            <h2 class="text-sm font-bold text-primary uppercase font-mono mb-2 tracking-wide">4. Privacy-First Local Sandboxing</h2>
-            <p>
-              Many web utilities process documents by transferring files to backend clusters. This exposes you to server vulnerabilities, file retention policies, and compliance concerns under frameworks like HIPAA or GDPR. PageSlice is built on client-side JS libraries (such as Mozilla's PDF.js and PDF-Lib). Your file never leaves your processor, running entirely in the memory allocated to your browser tab.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-
-    <!-- Dotted SpaceX matrix overlay -->
-    <div class="absolute inset-0 spacex-grid opacity-10 pointer-events-none"></div>
-    <!-- Radial dark mask -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#121310_100%)] pointer-events-none"></div>
-  </main>
-</Layout>
-
-<style>
-  .spacex-bg {
-    background-color: #121310;
-  }
-  .spacex-grid {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(159, 232, 112, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(159, 232, 112, 0.03) 1px, transparent 1px);
-  }
-</style>
+<Guide title="Extract specific pages from a PDF" description="Make a new PDF containing only the pages you need, without changing the original.">
+  <h2>Try it with a practice assignment</h2>
+  <ol>
+    <li>Open the workspace and select <strong>Open practice PDF</strong>. The sample contains Cover, Notes, Checklist, and Appendix.</li>
+    <li>Enter <code>2-3</code> in the page range box. Confirm that only the Notes and Checklist thumbnails are selected.</li>
+    <li>Choose <strong>Extract Selected Pages</strong> and open the download. It should contain exactly two pages, Notes first.</li>
+  </ol>
+  <h2>Work with your own document</h2>
+  <p>Enter <code>1, 4, 7-9</code> to select those page positions at once. PageSlice counts from the first thumbnail, which may not match printed page numbers. If you move a page, recheck its position before entering a range. Outputs follow the workspace order, not the order in which you type numbers.</p>
+  <p>Use the search box to find a distinctive phrase in pages with selectable text. The Add button includes matching pages in the current selection. Use None first if you want only the matches. Scans without a text layer still work with thumbnails and ranges. Export password-protected originals as unlocked copies first only if you have permission.</p>
+</Guide>

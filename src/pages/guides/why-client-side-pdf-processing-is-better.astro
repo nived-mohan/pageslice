@@ -1,0 +1,16 @@
+---
+import Guide from '../../layouts/Guide.astro';
+---
+
+<Guide title="What stays on your device in PageSlice?" description="Understand what browser-based processing means before opening a sensitive file.">
+  <h2>Follow a file from input to download</h2>
+  <p>When you choose a file, PageSlice reads it using browser file APIs. PDF inspection and page assembly happen inside the tab. The output is a new local download. The site does not need an account, an upload destination, or a saved copy of your source documents.</p>
+  <h2>Local processing is not the same as zero network activity</h2>
+  <p>The browser still downloads the website, fonts, and the JavaScript libraries used by the workspace. Hosting and asset providers may receive ordinary connection information, such as your IP address. This is separate from the document-processing workflow. See the <a href="/privacy/">privacy policy</a> for details.</p>
+  <h2>For confidential work</h2>
+  <ul>
+    <li>Check your organization’s rules before using any web tool; for highly sensitive documents an approved offline desktop app may be preferable.</li>
+    <li>Use a trusted device and browser profile. Browser extensions, device backups, and your Downloads folder are outside PageSlice’s control.</li>
+    <li>Clear the workspace when you finish and manage the downloaded copy separately. Closing the tab is not secure erasure.</li>
+  </ul>
+</Guide>
